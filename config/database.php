@@ -1,41 +1,41 @@
 <?php
 
-// logique de connexion a la database
+namespace Config;
 
-//fonction qui crée et renvoi une connexion à la db
-function dbConnexion(){
+use PDO;
 
-    //information pour se connecter
-    //l'endroit ou est ma database
-    $host = "localhost";
-    //le nom de la db
-    $dbname = "users";
-    //identifiant de connexion
-    $username = "root";
-    //mdp de connexion
-    $password = "";
-    //port
-    $port = 3306;
-    //encodage
-    $charset = "utf8mb4";
+class Database
 
-    try {
-        //DSN est le nom de la source de données contenant$
-        $dsn = "mysql:host=$host;dbname=$dbname;charset=$charset;port=$port";
-        $pdo = new PDO($dsn, $username, $password);
-         //comment recuperer les exception (erreurs)
-        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-        //comment me renvoyer les données
-        $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-
-        //var_dump($pdo);
-        return $pdo;
+{
+    private $host = 'localhost';
+    private $dbName = 'task_crud_db';
+    private $username = 'root';
+    private $password = '';
+    private $connection;
 
 
-    } catch (PDOException $e) {
-        die("Erreur durant la co à la db: " . $e->getMessage());
+    public function connect()
+    {
+        try {
+
+            $this->connection = new PDO(
+                "mysql:host={this->host};dbname={this->dbName}",
+                $this->username,
+                $this->password
+            );
+
+            $this->connection->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE);
+            
+            return this->connection;
+
+        } catch (PDOException $e) {
+
+            die("Database connection failed: " . $e->getMessage());
+        
+        }
+            
     }
+
 
 }
 
-//var_dump(dbConnexion());

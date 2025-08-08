@@ -1,9 +1,11 @@
 <?php
 
-    require_once 'config/database.php';
+    require_once __DIR__ . '\models\task.php';
+    require_once __DIR__ . '\controllers\taskcontroller.php';
 
-    $errors = [];
-    $message = "";
+    $taskController = new TaskController();
+
+    $taskController->getTasks();
 
 
 ?>
